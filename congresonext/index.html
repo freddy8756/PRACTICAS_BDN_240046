@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071c2c">
+  <meta name="description" content="Línea del tiempo interactiva de los temas y talleres del Congreso NEXT UTXX.">
+  <title>Línea del tiempo · Congreso NEXT UTXX</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071c2c;--panel:#102a3b;--ink:#eff8f8;--muted:#adc3ca;--teal:#45d6bd;--gold:#ffca76;--line:#315260}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 80% 0,#15394b 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}.hero{padding:70px 0 42px}.eyebrow{color:var(--teal);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.78rem}.hero h1{font-size:clamp(2.3rem,6vw,4.8rem);line-height:1.02;max-width:780px;margin:14px 0}.hero p{max-width:700px;color:var(--muted);font-size:1.08rem}.pill{display:inline-flex;border:1px solid #47717c;border-radius:30px;padding:6px 12px;color:#c4dadd;font-size:.84rem;margin:10px 6px 0 0}
+    .controls{position:sticky;top:0;z-index:5;background:#071c2ceF;border-block:1px solid #284553;padding:14px 0;backdrop-filter:blur(12px)}.control-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.control-row input{flex:1;min-width:220px}.control-row input,.control-row button{font:inherit;color:var(--ink);background:#102a3b;border:1px solid #42606c;border-radius:10px;padding:10px 14px}.control-row button{cursor:pointer}.control-row button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#06212a;font-weight:750}.count{color:var(--muted);font-size:.9rem;margin-left:auto}
+    .timeline{position:relative;padding:38px 0 80px}.timeline:before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:linear-gradient(var(--teal),#325766 90%,transparent)}.entry{position:relative;padding-left:62px;margin:0 0 24px}.entry:before{content:"";position:absolute;left:14px;top:23px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--teal);z-index:1}.entry.workshop:before{border-color:var(--gold)}.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,34%);gap:24px;padding:22px;background:linear-gradient(145deg,#122f42,#0d2433);border:1px solid #264858;border-radius:17px;box-shadow:0 12px 30px #0002;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:#4f8790}.card.no-image{grid-template-columns:1fr}.kind{font-size:.76rem;color:var(--teal);font-weight:850;letter-spacing:.1em;text-transform:uppercase}.workshop .kind{color:var(--gold)}.card h2{font-size:1.24rem;line-height:1.3;margin:7px 0 11px}.card p{color:#c0d1d5;margin:0}.number{font-variant-numeric:tabular-nums;color:#7f9da7}.visual{border:0;background:none;padding:0;cursor:zoom-in;min-height:160px}.visual img{display:block;width:100%;height:100%;max-height:250px;object-fit:cover;border-radius:11px;border:1px solid #365664}.image-label{display:block;color:#9bb4bb;font-size:.78rem;text-align:right;margin-top:5px}.empty{padding:40px 20px;text-align:center;color:var(--muted);display:none}.note{color:var(--muted);font-size:.9rem;border-left:3px solid var(--gold);padding:12px 16px;margin:0 0 26px;background:#ffca7610}.footer{border-top:1px solid #294654;padding:24px 0 42px;color:var(--muted);font-size:.9rem}.footer a{color:var(--teal)}
+    dialog{width:min(1000px,94vw);max-height:92vh;padding:12px;background:#071c2c;border:1px solid #50717b;border-radius:16px;color:var(--ink)}dialog::backdrop{background:#000c}dialog img{display:block;max-width:100%;max-height:78vh;margin:auto;object-fit:contain}dialog form{text-align:right}dialog button{font:inherit;padding:8px 14px;border:1px solid #50717b;border-radius:8px;background:#102a3b;color:var(--ink);cursor:pointer}
+    @media(max-width:680px){.hero{padding-top:46px}.card,.card.no-image{grid-template-columns:1fr;gap:14px;padding:18px}.visual{grid-row:1;min-height:140px}.visual img{max-height:220px}.timeline:before{left:10px}.entry{padding-left:34px}.entry:before{left:2px;width:17px;height:17px}.count{width:100%;margin:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="eyebrow">Congreso NEXT UTXX · Archivo interactivo</div>
+    <h1>Ideas que marcaron el congreso</h1>
+    <p>Recorre las charlas y talleres registrados en el documento del congreso. Busca por tema o filtra por tipo; las imágenes disponibles se abren al seleccionarlas.</p>
+    <span class="pill">23 registros</span><span class="pill">Temas y talleres</span><span class="pill">Imágenes vinculadas por número</span>
+  </header>
+  <section class="controls" aria-label="Filtros de la línea del tiempo"><div class="wrap control-row">
+    <label for="search" class="visually-hidden">Buscar temas</label><input id="search" type="search" placeholder="Buscar por título o descripción…" autocomplete="off">
+    <button type="button" data-filter="all" aria-pressed="true">Todo</button><button type="button" data-filter="tema" aria-pressed="false">Temas</button><button type="button" data-filter="taller" aria-pressed="false">Talleres</button><span class="count" id="count" aria-live="polite"></span>
+  </div></section>
+  <main class="wrap">
+    <div class="timeline" id="timeline" aria-label="Temas en el orden del documento"></div>
+    <p class="empty" id="empty">No se encontraron registros. Prueba con otras palabras.</p>
+  </main>
+  <footer class="footer"><div class="wrap">Fuente: documento <code>congresonext/informacion</code>. Las fechas individuales no aparecen en el documento disponible; por eso se conserva el orden registrado en él.</div></footer>
+  <dialog id="viewer" aria-label="Vista ampliada de la imagen"><form method="dialog"><button aria-label="Cerrar imagen">Cerrar ✕</button></form><img id="viewer-image" alt=""></dialog>
+  <script>
+    const imagePath = number => `capturascongreso/${number}.` + ([1,4,5,6,7,8].includes(number) ? 'png' : 'jpeg');
+    const records = [
+      [1,'tema','La Inteligencia Artificial: PLN en Español','Trata sobre el Procesamiento del Lenguaje Natural (PLN) enfocado en el español: regionalismos, sintaxis y modelos que entiendan y generen texto en nuestra lengua. También se habló de métodos para evitar la pérdida de lenguas que podrían desaparecer.'],
+      [2,'tema','Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa','Analiza cómo evitar que los algoritmos discriminen, promover la transparencia en las decisiones de IA y asegurar una representación justa de diversos grupos sociales.'],
+      [3,'tema','No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás','Explica cómo integrar Modelos de Lenguaje Grandes (LLMs) y agentes autónomos en el flujo de trabajo diario para aumentar la productividad.'],
+      [4,'tema','Hackeando Mentes: La ingeniería Social y su impacto en México','Aborda las técnicas de manipulación psicológica que usan los ciberdelincuentes para engañar y robar información o dinero, incluidos el phishing y los engaños por mensajes.'],
+      [5,'tema','Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable','Sesión abierta de preguntas y respuestas sobre experiencia en grandes empresas tecnológicas, emprendimiento y desarrollo ético de la IA.'],
+      [6,'tema','IA en entornos de desarrollo reales','Muestra casos prácticos de implementación, despliegue y mantenimiento de inteligencia artificial en proyectos de software.'],
+      [7,'tema','Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration','Aborda cómo un robot móvil puede navegar combinando instrucciones en lenguaje natural con aprendizaje por imitación o demostración.'],
+      [8,'tema','Análisis de datos para la toma de decisiones estratégicas','Explica cómo transformar datos crudos en información útil para tomar mejores decisiones de negocio.'],
+      [11,'tema','Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales','Trata sobre el uso de sensores, realidad virtual e IA para estudiar la marcha humana, con aplicaciones en rehabilitación, ortopedia y deporte.'],
+      [12,'tema','Estado Actual de la Inteligencia Artificial','Ofrece un panorama general de los avances, capacidades y limitaciones actuales de la IA.'],
+      [13,'tema','Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial','Trata sobre los retos de ciberseguridad y el uso de IA para proteger sistemas y defender redes.'],
+      [14,'tema','Machine Learning: aplicaciones en la salud','Presenta ejemplos de aprendizaje automático en medicina, desde predecir enfermedades hasta optimizar tratamientos.'],
+      [15,'tema','La transición hacia el diagnóstico Médico Aumentado por IA','Analiza cómo la IA apoya a los médicos para mejorar la precisión y rapidez del diagnóstico sin reemplazar el criterio humano.'],
+      [16,'tema','Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva','Se enfoca en algoritmos para detectar, monitorear y analizar trastornos respiratorios durante el sueño.'],
+      ['Taller 1','taller','Conociendo BigQuery y SQL en la nube','Introducción práctica al análisis de grandes volúmenes de datos con SQL en BigQuery. Durante el taller se exploró cómo encontrar películas usando los comandos compartidos.'],
+      ['Taller 2','taller','Del Concepto al Prototipo: Diseño UI/UX Ágil con Inteligencia Artificial','Muestra cómo utilizar herramientas de IA para acelerar el diseño de interfaces y experiencia de usuario, desde una idea hasta un prototipo funcional. Se habló de Figma y su conexión con otras plataformas.'],
+      [21,'tema','EL FRENÓN','Invita a hacer una pausa y reflexionar sobre hábitos cotidianos; en la charla se habló de los ejercicios que conviene realizar día a día para mantenerse sano.'],
+      [22,'tema','IA- ¿tú sabes?','Charla introductoria para explicar conceptos básicos de inteligencia artificial y su presencia en la vida cotidiana.'],
+      [23,'tema','Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA','Explora cómo docentes y estudiantes pueden usar asistentes de IA para enseñar y aprender programación y otras materias.'],
+      [24,'tema','¿De qué escuela vienes?','Reflexiona sobre la formación profesional, la educación tradicional, el aprendizaje autodidacta y su relación con la industria tecnológica.'],
+      [25,'tema','Del Código al Dato: Construyendo la Tecnología del Futuro','Analiza la transición del desarrollo de software basado en reglas hacia sistemas impulsados por el entrenamiento y análisis de datos.'],
+      [26,'tema','Más Allá del Producto: Personas, Procesos e Innovación','Destaca el papel de la cultura organizacional, el trabajo en equipo y la gestión de procesos en el éxito tecnológico.'],
+      [27,'tema','Ecosistemas Digitales','Explica cómo plataformas, servicios, empresas y usuarios se conectan para crear redes tecnológicas colaborativas y modelos de negocio integrados.']
+    ].map(([id,type,title,description])=>({id,type,title,description,image:typeof id==='number'&&[1,4,5,6,7,8,11,12,13,14,15,21,22,24,25,26,27].includes(id)?imagePath(id):null}));
+    const timeline=document.querySelector('#timeline'), search=document.querySelector('#search'), count=document.querySelector('#count'), empty=document.querySelector('#empty'); let active='all';
+    const esc = s => s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function render(){const q=search.value.trim().toLocaleLowerCase('es');const shown=records.filter(r=>(active==='all'||r.type===active)&&(!q||`${r.title} ${r.description} ${r.id}`.toLocaleLowerCase('es').includes(q)));timeline.innerHTML=shown.map(r=>`<article class="entry ${r.type==='taller'?'workshop':''}"><div class="card ${r.image?'':'no-image'}">${r.image?`<button class="visual" type="button" data-image="${r.image}" data-title="${esc(r.title)}" aria-label="Ampliar imagen de ${esc(r.title)}"><img src="${r.image}" alt="Imagen ${r.id} relacionada con ${esc(r.title)}" loading="lazy"><span class="image-label">Ver imagen ${r.id} ↗</span></button>`:''}<div><div class="kind">${r.type==='taller'?'Taller':'Tema'} <span class="number">${r.type==='taller'?r.id.replace('Taller ',''):String(r.id).padStart(2,'0')}</span></div><h2>${esc(r.title)}</h2><p>${esc(r.description)}</p></div></div></article>`).join('');count.textContent=`${shown.length} de ${records.length} registros`;empty.style.display=shown.length?'none':'block';}
+    document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));search.addEventListener('input',render);
+    const viewer=document.querySelector('#viewer'),viewerImage=document.querySelector('#viewer-image');timeline.addEventListener('click',e=>{const b=e.target.closest('[data-image]');if(!b)return;viewerImage.src=b.dataset.image;viewerImage.alt=`Imagen relacionada con ${b.dataset.title}`;viewer.showModal()});viewer.addEventListener('close',()=>{viewerImage.src=''});render();
+  </script>
+</body>
+</html>
