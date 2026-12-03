@@ -1,83 +1,145 @@
--- scrip verifiacion mongodb
--- 1. Seleccionar la base de datos
+// 1. Seleccionar la base de datos e-commerce
 use db_test_8b
 
--- 2. Verificar que las colecciones se hayan creado correctamente
+// 2. Verificar que las 4 colecciones y las 5 vistas existan
 show collections
 
--- 3. Verificar los documentos insertados en la colección de direcciones
-db.col_users_adress.find()
+// 3. Verificar usuarios y roles creados (incluidos los 7 roles del sistema)
+db.getUsers()
+db.getRoles({ showPrivileges: true })
 
--- 4. Verificar los índices creados en las colecciones
-db.col_products_reviews.getIndexes()
-
--- scrip de verificacion en sqql
--- Verificar IDs válidos de usuarios
-SELECT ID FROM tb_users LIMIT 10;
-
--- Verificar IDs válidos de productos
-SELECT ID FROM tb_products LIMIT 10;
-
--- Verificar IDs válidos de órdenes de compra
-SELECT ID FROM tb_buyer_orders LIMIT 10;
-
--- Verificar todos los contenedores y puertos activos en el VPS
-docker ps
-
--- Validar la sintaxis del archivo docker-compose.yml
-docker compose config
-
--- Verificar que los contenedores de Mongo estén corriendo
-docker ps | grep mongo
-
--- Verificar los 3 contenedores del stack completo (MongoDB, Mongo Express y GraphQL)
-docker ps | grep 240046
-
--- Revisar registros (logs) en caso de error
-docker logs mongodb_240046
-docker logs mongoexpress_240046
-
--- 5. Verificar el conteo de documentos en las 4 colecciones (mínimo 10 en las funcionales)
+// 4. Verificar que las colecciones funcionales tengan al menos 10 documentos
 db.col_users_adress.countDocuments()
 db.col_products_reviews.countDocuments()
 db.col_shipment_tracking.countDocuments()
 db.col_logs.countDocuments()
 
--- 6. Consultar documentos de las demás colecciones y la trazabilidad de auditoría
-db.col_products_reviews.find().limit(5)
-db.col_shipment_tracking.find().limit(5)
-db.col_logs.find().sort({ timestamp: -1 }).limit(10)
+// 5. Consultar documentos insertados
+db.col_users_adress.find()
 
--- 7. Verificar las reglas de validación (JSON Schema) aplicadas a las colecciones
-db.getCollectionInfos({ name: { $in: ["col_users_adress", "col_products_reviews", "col_shipment_tracking"] } })
+// 6. Verificar índices creados y consulta optimizada (IXSCAN)
+db.col_products_reviews.getIndexes()
+db.col_products_reviews.find({ product_id: 4069, rating: { $gte: 4 } }).explain("executionStats")
 
--- 8. Verificar los índices de las otras dos colecciones
-db.col_users_adress.getIndexes()
-db.col_shipment_tracking.getIndexes()
-
--- 9. Verificar roles y usuarios creados en la base de datos
-db.getRoles({ showPrivileges: true })
-db.getUsers()
-
--- 10. Consultar las 5 vistas creadas en db_test_8b
+// 7. Consultar las 5 vistas analíticas creadas
 db.vw_active_user_addresses.find()
 db.vw_active_shipments.find()
 db.vw_product_ratings_summary.find()
 db.vw_top_verified_reviews.find()
 db.vw_logs_audit_summary.find()
 
--- Consulta de verificación (Query)
-query VerificarDatos {
-  addresses {
+// 8. Verificar trazabilidad en col_logs (ordenada de la más reciente a la más antigua)
+db.col_logs.find().sort({ timestamp: -1 }).pretty()
+
+
+# 1. Consulta (Query) con filtros y vistas
+query ConsultasNoSQL {
+  resenasPorProducto(product_id: 4069, minRating: 4) {
+    id
+    user_id
+    rating
+    comment
+  }
+  resumenCalificaciones {
+    product_id
+    promedio_calificacion
+    total_resenas
+  }
+  direccionesActivas(limit: 5) {
     user_id
     street
     city
     state
   }
-  reviews {
+}
+
+# 2. Mutación CREATE (Inserción de reseña)
+mutation CrearResena {
+  crearResena(
+    product_id: 4069
+    user_id: 16343
+    rating: 5
+    comment: "Producto verificado desde GraphQL Apollo"
+    usuario: "app_web"
+    rol: "buyer"
+  ) {
+    id
     product_id
     user_id
     rating
     comment
   }
 }
+
+# 3. Mutación UPDATE (Actualización de envío)
+mutation ActualizarEnvio {
+  actualizarEnvio(
+    tracking_number: "EST100003"
+    nuevoStatus: "Entregado"
+    nuevaUbicacion: "Xicotepec, Puebla"
+    usuario: "diego"
+    rol: "seller"
+  ) {
+    id
+    tracking_number
+    status
+    location
+  }
+}
+
+# 4. Mutación DELETE (Usando el ObjectId real de 24 caracteres de MongoDB)
+mutation EliminarDireccion {
+  eliminarDireccion(
+    id: "6b010696db2ec87400eb65cf"
+    usuario: "marco.ramirez"
+    rol: "admin"
+  )
+}
+
+
+# 1. Conexión remota con cuenta super_admin (permitida)
+mongosh "mongodb://angeleutiquio.cruz:PassSuper2026*@5.183.9.45:40048/db_test_8b?authSource=db_test_8b" --eval "db.col_users_adress.countDocuments()"
+
+# 2. Conexión remota con cuenta limitada user_not_registered (lectura permitida)
+mongosh "mongodb://app_mobile:PassAppMob2026*@5.183.9.45:40048/db_test_8b?authSource=db_test_8b" --eval "db.col_products_reviews.countDocuments()"
+
+# 3. Conexión remota con cuenta limitada (lectura denegada por privilegios -> Unauthorized)
+mongosh "mongodb://app_mobile:PassAppMob2026*@5.183.9.45:40048/db_test_8b?authSource=db_test_8b" --eval "db.col_users_adress.find()"
+
+
+-- Obtener IDs válidos para referenciar en MongoDB
+SELECT ID FROM tb_users LIMIT 10;
+SELECT ID FROM tb_products LIMIT 10;
+SELECT ID FROM tb_buyer_orders LIMIT 10;
+
+-- Verificar tablas y vistas de trazabilidad en el motor relacional
+SELECT * FROM tb_logs;
+SELECT * FROM tb_products;
+SELECT * FROM vw_trazabilidad_general;
+
+
+# 1. Verificar usuario, sistema, recursos y red del VPS
+whoami
+sudo -l
+hostname
+uname -a
+cat /etc/os-release
+free -h
+df -h
+ip addr
+
+# 2. Verificar versiones y estado de contenedores/puertos
+docker --version
+docker compose version
+docker compose config
+docker ps | grep 240046
+
+# 3. Revisar logs de los contenedores
+docker logs mongodb_240046
+docker logs mongoexpress_240046
+docker logs graphql_240046
+
+# 4. Prueba de persistencia tras reiniciar el stack completo
+cd ~/vps_BDs_Nosql
+docker compose restart
+docker exec -it mongodb_240046 mongosh "mongodb://angel:sol@127.0.0.1:27017/db_test_8b?authSource=admin" --eval "db.col_products_reviews.countDocuments()"
