@@ -143,3 +143,31 @@ docker logs graphql_240046
 cd ~/vps_BDs_Nosql
 docker compose restart
 docker exec -it mongodb_240046 mongosh "mongodb://angel:sol@127.0.0.1:27017/db_test_8b?authSource=admin" --eval "db.col_products_reviews.countDocuments()"
+
+
+-- apollo sandox, prueba de verificacion
+query ConsultasNoSQL {
+  direccionesActivas(limit: 5) {
+    user_id
+    street
+    city
+    state
+  }
+  resenasPorProducto(product_id: 4069, minRating: 4) {
+    id
+    user_id
+    rating
+    comment
+  }
+  resumenCalificaciones {
+    product_id
+    promedio_calificacion
+    total_resenas
+  }
+  seguimientoEnvio(order_id: 10) {
+    tracking_number
+    carrier
+    status
+    location
+  }
+}
