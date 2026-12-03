@@ -1,0 +1,1 @@
+{"options":{"viewOn":"col_shipment_tracking","pipeline":[{"$match":{"status":{"$ne":"Entregado"}}},{"$sort":{"event_date":{"$numberInt":"-1"}}}]},"indexes":[],"collectionName":"vw_active_shipments","type":"view"}

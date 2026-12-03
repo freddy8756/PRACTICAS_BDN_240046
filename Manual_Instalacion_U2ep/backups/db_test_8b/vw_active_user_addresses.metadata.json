@@ -1,0 +1,1 @@
+{"options":{"viewOn":"col_users_adress","pipeline":[{"$match":{"status":"active"}},{"$project":{"_id":{"$numberInt":"0"},"user_id":{"$numberInt":"1"},"street":{"$numberInt":"1"},"city":{"$numberInt":"1"},"state":{"$numberInt":"1"},"postal_code":{"$numberInt":"1"},"is_default":{"$numberInt":"1"}}}]},"indexes":[],"collectionName":"vw_active_user_addresses","type":"view"}

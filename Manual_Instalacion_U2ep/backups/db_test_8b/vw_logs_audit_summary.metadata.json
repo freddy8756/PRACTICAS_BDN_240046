@@ -1,0 +1,1 @@
+{"options":{"viewOn":"col_logs","pipeline":[{"$group":{"_id":{"role":"$role","operation":"$operation","status":"$status"},"total_eventos":{"$sum":{"$numberInt":"1"}},"ultimo_evento":{"$max":"$timestamp"}}}]},"indexes":[],"collectionName":"vw_logs_audit_summary","type":"view"}

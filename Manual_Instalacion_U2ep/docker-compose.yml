@@ -1,0 +1,89 @@
+services:
+  mongodb_240046:
+    image: mongo:7
+    container_name: mongodb_240046
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 1m
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:?Configura MONGO_ROOT_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Configura MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB:-db_test_8b}
+      TZ: America/Mexico_City
+    ports:
+      - "${HOST_BIND:-0.0.0.0}:${MONGO_PORT:?Configura MONGO_PORT}:27017"
+    volumes:
+      - mongodb_data_240046:/data/db
+    networks:
+      - mongo_network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    tmpfs:
+      - /tmp
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  mongo_express:
+    image: mongo-express
+    container_name: mongoexpress_240046
+    restart: unless-stopped
+    init: true
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: ${MONGO_ROOT_USERNAME:?Configura MONGO_ROOT_USERNAME}
+      ME_CONFIG_MONGODB_ADMINPASSWORD: ${MONGO_ROOT_PASSWORD:?Configura MONGO_ROOT_PASSWORD}
+      ME_CONFIG_MONGODB_URL: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongodb_2                                                                                                                                                                                 40046:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USERNAME:?Configura MONGO_EXPRESS_USERNAME                                                                                                                                                                                 }
+      ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:?Configura MONGO_EXPRESS_PASSWORD                                                                                                                                                                                 }
+      TZ: America/Mexico_City
+    ports:
+      - "${HOST_BIND:-0.0.0.0}:${MONGO_EXPRESS_PORT:?Configura MONGO_EXPRESS_PORT}:8081"
+    networks:
+      - mongo_network
+    depends_on:
+      mongodb_240046:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  graphql_240046:
+    build: ./graphql
+    container_name: graphql_240046
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 30s
+    environment:
+      MONGO_URI: mongodb://${MONGO_ROOT_USERNAME}:${MONGO_ROOT_PASSWORD}@mongodb_240046:27017/                                                                                                                                                                                 ${MONGO_DB:-db_test_8b}?authSource=admin
+      MONGO_DB: ${MONGO_DB:-db_test_8b}
+      PORT: "4000"
+      TZ: America/Mexico_City
+    ports:
+      - "${HOST_BIND:-0.0.0.0}:${GRAPHQL_PORT:?Configura GRAPHQL_PORT}:4000"
+    networks:
+      - mongo_network
+    depends_on:
+      mongodb_240046:
+        condition: service_healthy
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  mongodb_data_240046:
+    driver: local
+
+networks:
+  mongo_network:
+    name: mongo_network_240046
+    driver: bridge
