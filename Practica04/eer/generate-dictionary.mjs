@@ -301,7 +301,7 @@ const html = `<!doctype html>
     <p class="eyebrow">Diccionario de datos</p>
     <h1>${escapeHtml(schema.database?.target ?? 'Base de datos')}</h1>
     <p class="lead">Referencia navegable del esquema: estructura, claves y relaciones de la base de datos.</p>
-    <div class="hero-meta"><span class="pill">${tables.length} tablas</span><span class="pill">${columnCount} columnas</span><span class="pill">Generado desde schema.json</span><a class="download-button" href="./DiccionarioDatos.pdf" download="DiccionarioDatos.pdf" aria-label="Descargar DiccionarioDatos.pdf">↓ Descargar DiccionarioDatos.pdf</a></div>
+    <div class="hero-meta"><span class="pill">${tables.length} tablas</span><span class="pill">${columnCount} columnas</span><span class="pill">Generado desde schema.json</span></div>
   </header>
   <div class="shell layout">
     <nav class="nav" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#estadisticas">Estadísticas</a><a href="#relaciones">Relaciones</a><a href="#tablas">Tablas</a><a href="#vistas">Vistas</a><a href="#triggers">Triggers</a><a href="#procedimientos">Procedimientos</a></nav>

@@ -13,3 +13,8 @@ periodo:Septiembre -diciembre 2026
 |5.|Agregacion de codex y la carpeta eer para visualizar las tablas|descargar y usar|100|🟢concluida|
 |6.|Agregacion tablas restantes a bases de datos mysql, actualizacion de diccionario de datos y diagrama entidad relacion y fucion de la practica 03 con la rama master|100|🟢concluida|
 |7.|Creacion de la rama practica 05 para la gestion de privilegios, roles y usuarios de mongodb|??|🟡en proceso|
+
+### Paginas del repositorio
+- [Practica 04: modelo entidad-relacion](https://freddy8756.github.io/PRACTICAS_BDN_240046/Practica04/eer/)
+- [Practica 04: diccionario de datos](https://freddy8756.github.io/PRACTICAS_BDN_240046/Practica04/eer/diccionario.html)
+- [Congreso NEXT: linea del tiempo](https://freddy8756.github.io/PRACTICAS_BDN_240046/congresonext/)

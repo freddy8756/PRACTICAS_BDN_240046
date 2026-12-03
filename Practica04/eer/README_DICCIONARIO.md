@@ -10,11 +10,7 @@
 | Bases declaradas | db_test_8b |
 | Archivo fuente | respaldo_1410.sql |
 | Estado del análisis | complete |
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-| Analizado en | 2026-11-19T02:41:27.427Z |
-=======
 | Analizado en | 2026-11-22T01:58:11.449Z |
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 | Limitación | Lectura estática del respaldo; no se ejecutó SQL. |
 
 ## Estadísticas
@@ -31,13 +27,8 @@
 | Vistas | 23 |
 | Triggers | 72 |
 | Procedimientos almacenados | 24 |
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-| Filas indicadas por el esquema | 106132 |
-| Sentencias analizadas | 1983 |
-=======
 | Filas indicadas por el esquema | 106134 |
 | Sentencias analizadas | 1949 |
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 
 > Los conteos de filas corresponden a los valores registrados en el esquema; consulta las advertencias para conocer su alcance.
 
@@ -86,11 +77,7 @@ Registra las órdenes de compra realizadas por los compradores, con sus importes
 Representa el carrito de compra asociado a un usuario.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 15
-=======
 - **Filas reportadas:** 11
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -118,11 +105,7 @@ Representa el carrito de compra asociado a un usuario.
 Almacena el historial de operaciones registradas sobre las tablas de la base de datos.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 71883
-=======
 - **Filas reportadas:** 71871
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -211,11 +194,7 @@ Guarda las transacciones y respuestas del proveedor de pago para cada pago.
 Registra los pagos de órdenes, el método usado, el importe y su estado.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 12
-=======
 - **Filas reportadas:** 13
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -248,11 +227,7 @@ Registra los pagos de órdenes, el método usado, el importe y su estado.
 Almacena datos personales y de contacto complementarios al perfil de usuario.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 10005
-=======
 - **Filas reportadas:** 10006
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `person_ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -499,11 +474,7 @@ Almacena las direcciones de entrega de cada usuario.
 Contiene las cuentas de acceso de los usuarios.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 10015
-=======
 - **Filas reportadas:** 10016
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -681,11 +652,7 @@ Detalla los artículos y cantidades incluidos en una cancelación.
 Detalla los productos y proveedores incluidos en cada carrito.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 27
-=======
 - **Filas reportadas:** 30
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `cart_ID`, `provider_ID`, `product_ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -722,11 +689,7 @@ Detalla los productos y proveedores incluidos en cada carrito.
 Detalla los productos, cantidades y precios que componen una orden.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 12
-=======
 - **Filas reportadas:** 25
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
@@ -800,11 +763,7 @@ Relaciona productos con usuarios proveedores y registra el tipo de propiedad y d
 Detalla los artículos y cantidades incluidos en una devolución.
 
 - **Motor:** InnoDB
-<<<<<<< HEAD:Practica03/eer/README_DICCIONARIO.md
-- **Filas reportadas:** 2
-=======
 - **Filas reportadas:** 1
->>>>>>> Practica04:Practica04/eer/README_DICCIONARIO.md
 - **Clave primaria:** `ID`
 
 | # | Columna | Tipo | Nula | Predeterminado | Atributos | Descripción |
